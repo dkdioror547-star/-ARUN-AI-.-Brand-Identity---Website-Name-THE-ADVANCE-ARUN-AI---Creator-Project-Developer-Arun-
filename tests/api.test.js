@@ -57,13 +57,14 @@ function startMockProvider() {
         );
       });
     });
-    server.listen(0, '127.0.0.1', () => resolve(server));
+    // Bind on all interfaces so the same code path works inside a container.
+    server.listen(0, '0.0.0.0', () => resolve(server));
   });
 }
 
 function startApp() {
   return new Promise((resolve) => {
-    const server = app.listen(0, '127.0.0.1', () => resolve(server));
+    const server = app.listen(0, '0.0.0.0', () => resolve(server));
   });
 }
 
